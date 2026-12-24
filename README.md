@@ -1,8 +1,7 @@
 # Contextual Importance and Utility for species distribution models
 
-Code, data and results for the article *Contextual Importance and Utility:
-Separating Climatic Drivers from Limiting Factors in Species Distribution Models
-for Bird Conservation* (Journal for Nature Conservation, submitted).
+Code, data and results for the article *Explainable distribution models separate
+climatic drivers from limiting factors in Moroccan birds* (El Bouhali & Idri, under review).
 
 Ten Moroccan bird species are modelled with nine model families under spatial
 block cross-validation. The fitted models are explained with CIU, SHAP, LIME and

@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this code or these results, please cite the article and this repository."
-title: "Code and data for: Contextual Importance and Utility: Separating Climatic Drivers from Limiting Factors in Species Distribution Models for Bird Conservation"
+title: "Code and data for: Explainable distribution models separate climatic drivers from limiting factors in Moroccan birds"
 type: software
-version: 1.0.1
+version: 1.0.2
 authors:
   - family-names: "EL BOUHALI"
     given-names: "Abdel Moula"

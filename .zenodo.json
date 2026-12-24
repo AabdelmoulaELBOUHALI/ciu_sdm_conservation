@@ -1,8 +1,8 @@
 {
-  "title": "Code and data for: Contextual Importance and Utility: Separating Climatic Drivers from Limiting Factors in Species Distribution Models for Bird Conservation",
+  "title": "Code and data for: Explainable distribution models separate climatic drivers from limiting factors in Moroccan birds",
   "upload_type": "software",
-  "version": "1.0.1",
-  "description": "<p>Code, processed data, fitted models and results for the article \"Contextual Importance and Utility: Separating Climatic Drivers from Limiting Factors in Species Distribution Models for Bird Conservation\" (submitted to Journal for Nature Conservation).</p><p>Code: MIT License. Models, results and figures: CC BY 4.0. Occurrence records from GBIF.org (accessed 23 April 2026) remain under the licences of their original publishers (see LICENSE-DATA.md). WorldClim 2.1 rasters are not included; step 1 downloads them.</p>",
+  "version": "1.0.2",
+  "description": "<p>Code, processed data, fitted models and results for the article \"Explainable distribution models separate climatic drivers from limiting factors in Moroccan birds\" (El Bouhali & Idri, under review).</p><p>Code: MIT License. Models, results and figures: CC BY 4.0. Occurrence records from GBIF.org (accessed 23 April 2026) remain under the licences of their original publishers (see LICENSE-DATA.md). WorldClim 2.1 rasters are not included; step 1 downloads them.</p>",
   "creators": [
     {
       "name": "EL BOUHALI, Abdel Moula",
