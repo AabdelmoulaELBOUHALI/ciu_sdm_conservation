@@ -94,7 +94,7 @@ def spatial_block_cv(
 
 def random_cv(n_samples: int, n_folds: int = 5, random_seed: int = 42) -> list:
     """
-    Standard random k-fold cross-validation (for comparison with spatial CV).
+    Random k-fold cross-validation (not used by the pipeline).
 
     Parameters
     ----------

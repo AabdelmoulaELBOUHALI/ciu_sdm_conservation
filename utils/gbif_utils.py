@@ -45,7 +45,7 @@ def download_gbif_occurrences(
     Parameters
     ----------
     species_name : str
-        Scientific name (e.g., "Quercus ilex")
+        Scientific name (e.g., "Oenanthe leucura")
     bbox : dict
         Bounding box with keys: min_lon, max_lon, min_lat, max_lat
     max_records : int
@@ -58,7 +58,8 @@ def download_gbif_occurrences(
     Returns
     -------
     pd.DataFrame
-        DataFrame with columns: species, longitude, latitude, year, basisOfRecord
+        DataFrame with columns: species, longitude, latitude, year, basisOfRecord,
+        coordinateUncertaintyInMeters, institutionCode
     """
     print(f"\n{'='*60}")
     print(f"Downloading GBIF data for: {species_name}")

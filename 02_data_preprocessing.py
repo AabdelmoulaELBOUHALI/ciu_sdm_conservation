@@ -31,7 +31,7 @@ from utils.spatial_cv import spatial_block_cv
 def compute_vif(X, feature_names):
     """
     Compute Variance Inflation Factor for each feature.
-    VIF > 10 indicates problematic multicollinearity.
+    A VIF above 10 indicates strong multicollinearity.
     """
     from numpy.linalg import LinAlgError
 
@@ -65,7 +65,8 @@ def compute_vif(X, feature_names):
 
 def stepwise_vif_selection(X, feature_names, max_vif=10):
     """
-    Iteratively remove features with highest VIF until all VIF < threshold.
+    Iteratively remove the feature with the highest VIF until every VIF is at or
+    below the threshold.
     """
     print(f"\nVIF-based feature selection (threshold={max_vif})...")
     current_features = list(feature_names)

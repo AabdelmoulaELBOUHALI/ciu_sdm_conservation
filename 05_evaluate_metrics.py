@@ -89,9 +89,8 @@ def main():
             # ---- 5.1 Faithfulness & Monotonicity ----
             print("\n  Computing faithfulness and monotonicity...")
 
-            # Stratified random sample (50 instances balanced
-            # across presence/absence). Falls back to a plain random sample when
-            # one class is too small to stratify.
+            # Random sample of 50 instances, stratified by class (presences and
+            # pseudo-absences in equal numbers).
             rng = np.random.RandomState(42)
             n_eval_target = XAI["ciu"]["n_explain"]
             n_eval = min(n_eval_target, X.shape[0])
@@ -173,13 +172,10 @@ def main():
                     std_CU=("CU", "std"),
                 ).reset_index()
 
-                # Classify each feature into ecological categories.
-                # The three conditions below are exhaustive over the (CI, CU)
-                # plane, so exactly three roles ever occur (OPTIMAL /
-                # LIMITING_FACTOR / LOW_INFLUENCE) and the "MODERATE" fallback is
-                # unreachable and kept only as a defensive default. The
-                # cut-offs (0.3, 0.5) match
-                # classify_at() used in the threshold-sensitivity block below.
+                # Classify each feature into an ecological role. The three
+                # conditions cover the whole (CI, CU) plane, so every feature is
+                # an OPTIMAL driver, a LIMITING_FACTOR or a LOW_INFLUENCE variable.
+                # The cut-offs (0.3, 0.5) are those of classify_at() below.
                 def classify_feature(row):
                     ci_threshold = 0.3
                     cu_threshold = 0.5
@@ -191,7 +187,7 @@ def main():
                     elif row["mean_CI"] < ci_threshold:
                         return "LOW_INFLUENCE"  # Low importance regardless
                     else:
-                        return "MODERATE"  # unreachable; defensive default only
+                        return "MODERATE"  # not reached: the three conditions above cover all cases
 
                 ciu_summary["ecological_role"] = ciu_summary.apply(classify_feature, axis=1)
                 ciu_summary["species"] = sp_key
@@ -270,13 +266,11 @@ def main():
         print(f"\nOK CIU ecological analysis saved: {ecology_path}")
 
         # ---- 5.4 Threshold-sensitivity of the role classification ----
-        # The (CI >= 0.3, CU >= 0.5) cut-offs are not data-driven: CU = 0.5 is the
-        # midpoint of the utility scale (Framling 2022), and CI = 0.3 was fixed
-        # before the analysis. To document how much the role
-        # proportions depend on that choice, the same classification rule is
-        # re-applied to the same (mean_CI, mean_CU) values over a small threshold grid.
-        # This is a post-hoc re-labelling: no model is retrained and no CIU value
-        # is recomputed.
+        # Role cut-offs: CI = 0.3 and CU = 0.5, the midpoint of the utility scale
+        # (Framling 2022). The same classification rule is applied to the same
+        # (mean_CI, mean_CU) values over a grid of cut-offs, to show how the role
+        # proportions depend on them. No model is retrained and no CIU value is
+        # recomputed.
         ci_grid = [0.25, 0.30, 0.35]
         cu_grid = [0.40, 0.50, 0.60]
         baseline = (0.30, 0.50)  # rule used everywhere else in the pipeline

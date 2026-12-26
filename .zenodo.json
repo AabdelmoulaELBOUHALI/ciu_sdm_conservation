@@ -1,11 +1,11 @@
 {
   "title": "Code and data for: Explainable distribution models separate climatic drivers from limiting factors in Moroccan birds",
   "upload_type": "software",
-  "version": "1.0.2",
-  "description": "<p>Code, processed data, fitted models and results for the article \"Explainable distribution models separate climatic drivers from limiting factors in Moroccan birds\" (El Bouhali & Idri, under review).</p><p>Code: MIT License. Models, results and figures: CC BY 4.0. Occurrence records from GBIF.org (accessed 23 April 2026) remain under the licences of their original publishers (see LICENSE-DATA.md). WorldClim 2.1 rasters are not included; step 1 downloads them.</p>",
+  "version": "1.1.1",
+  "description": "<p>Code, processed data, fitted models and results for the article \"Explainable distribution models separate climatic drivers from limiting factors in Moroccan birds\" (El Bouhali &amp; Idri, under review).</p><p>Ten Moroccan bird species are modelled from GBIF records and WorldClim 2.1 bioclimatic variables with nine model families under spatial block cross-validation. The models are explained with CIU, SHAP, LIME and ALE, and the methods are compared on faithfulness, monotonicity and run time. The two CIU outputs then label each predictor as an optimal driver, a limiting factor or a low-influence variable.</p><p>The eight pipeline scripts cover data collection, preprocessing, model training, explanation, evaluation, robustness analyses, figures and export. The season/ folder gives the seasonal composition of the records. Requirements and commands are in README.md.</p><p>Licences: code MIT; models, results and figures CC BY 4.0; GBIF records under their publishers' licences (see LICENSE-DATA.md). WorldClim 2.1 rasters are not included; step 1 downloads them.</p>",
   "creators": [
     {
-      "name": "EL BOUHALI, Abdel Moula",
+      "name": "El Bouhali, Abdel Moula",
       "affiliation": "ENSIAS, Mohammed V University in Rabat",
       "orcid": "0009-0001-5117-2713"
     },

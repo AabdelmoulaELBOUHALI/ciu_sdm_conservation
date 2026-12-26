@@ -2,7 +2,6 @@
 Custom CIU (Contextual Importance and Utility) Implementation
 ===============================================================
 Implements CIU following Främling (1996, 2022) theory.
-This avoids pandas version incompatibility with the py-ciu package.
 
 CIU Theory:
 -----------

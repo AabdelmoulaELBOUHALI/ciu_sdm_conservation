@@ -1,14 +1,9 @@
 """
 Pseudo-Absence Generation for SDMs
 ====================================
-Implements multiple pseudo-absence generation strategies:
+Pseudo-absence sampling strategies:
 1. Random background sampling
-2. Distance-constrained sampling
-3. Target-group sampling (not implemented: falls back to distance-constrained sampling)
-
-Following best practices from:
-- Barbet-Massin et al. (2012)
-- Broussin et al. (2024) - EcoPA
+2. Distance-constrained sampling (used in the analysis; Barbet-Massin et al., 2012)
 """
 
 import numpy as np
@@ -68,8 +63,8 @@ def generate_pseudo_absences(
             min_distance_km, max_distance_km, random_seed
         )
     elif method == "target_group":
-        # Target-group sampling needs occurrences of related taxa, which the
-        # pipeline does not collect; the distance-constrained method is used.
+        # Target-group sampling requires occurrences of related taxa;
+        # distance-constrained sampling is used instead.
         print("  -> Target-group method requires additional taxa data.")
         print("  -> Falling back to distance-constrained method.")
         return _distance_constrained(
@@ -118,7 +113,7 @@ def _distance_constrained(
     # Compute min distance to any presence point (in degrees, then convert)
     print("  Computing distances to nearest presence point...")
 
-    # Process in chunks to avoid memory issues
+    # Process in chunks to limit memory use
     chunk_size = 5000
     min_distances_km = np.zeros(len(bg_coords))
 
@@ -137,7 +132,8 @@ def _distance_constrained(
 
     if len(valid_bg) < n_pseudo:
         print(f"  WARN Not enough valid points ({len(valid_bg)}), relaxing constraints...")
-        # Relax: use all points beyond min_distance
+        # Too few cells within the range: keep all cells beyond min_distance
+        # (not needed for the 10 study species)
         valid_mask = min_distances_km >= min_distance_km
         valid_bg = background_df[valid_mask]
         print(f"  Points beyond {min_distance_km}km: {len(valid_bg)}")

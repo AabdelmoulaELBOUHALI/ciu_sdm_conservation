@@ -1,1 +1,1 @@
-# CIU-SDM Article Utilities
+# Utilities of the CIU-SDM pipeline

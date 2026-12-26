@@ -1,8 +1,10 @@
 """
-Step 7: Figures of the article
-==============================
+Step 7: Result figures
+======================
 Builds the result figures from results/robustness/ and results/ (run
-06_robustness_analysis.py with --part summarise first):
+06_robustness_analysis.py with --part summarise first). In the article,
+Fig. 3 is Figure_4, Fig. 4 is Figure_5 and Fig. 5 is Figure_7; Figure_3,
+Figure_6 and Figure_8 show the same results in other forms.
 
   figures/Figure_3  AUC of the nine model families over the ten species
                     (repeated spatial block CV)
@@ -18,7 +20,8 @@ Builds the result figures from results/robustness/ and results/ (run
 
 Each figure is written as vector PDF and EPS at its printed width (190 mm for
 full-width figures, 90 mm for Figure_6), with Arial lettering and hatching in
-addition to colour. Figures 1 and 2 (workflow and role grid) are drawn in LaTeX.
+addition to colour. Figs. 1 and 2 of the article (workflow and role grid) are
+drawn in LaTeX.
 
 With --png, PNG copies at 1000 dpi are also written to figures/png/.
 """

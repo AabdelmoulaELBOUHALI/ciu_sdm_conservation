@@ -69,9 +69,8 @@ def fit_global_surrogate(
         max_depth=max_depth,
         random_state=random_state,
     )
-    # Fall back to a constant prediction when the black-box is degenerate
-    # (only one class produced on the training pool) so downstream reporting
-    # still returns a valid surrogate object.
+    # If the model predicts a single class on the training pool, the surrogate
+    # predicts that class.
     unique = np.unique(y_train_hat)
     if unique.size < 2:
         constant_cls = int(unique[0]) if unique.size == 1 else 0

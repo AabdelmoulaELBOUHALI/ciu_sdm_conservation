@@ -57,7 +57,7 @@ def compute_faithfulness(
     Returns
     -------
     float
-        Faithfulness score (higher = more faithful, range roughly -1 to 1)
+        Faithfulness score (higher = more faithful, between -1 and 1)
     """
     n_features = X.shape[1]
     n_steps = min(n_steps, n_features)

@@ -15,7 +15,7 @@ try:
     HAS_RASTERIO = True
 except ImportError:
     HAS_RASTERIO = False
-    print("WARN rasterio not available; real WorldClim extraction will fail until rasterio is installed")
+    print("WARN rasterio not available; WorldClim extraction requires rasterio")
 
 
 WORLDCLIM_BASE_URL = "https://biogeo.ucdavis.edu/data/worldclim/v2.1/base"
@@ -122,12 +122,12 @@ def extract_bioclim_values(
     if not tif_files:
         raise FileNotFoundError(
             f"No WorldClim .tif files found in {worldclim_dir}. "
-            "Real-data mode requires WorldClim rasters."
+            "Step 1 downloads the WorldClim rasters."
         )
 
     if not HAS_RASTERIO:
         raise RuntimeError(
-            "rasterio is not installed. Real WorldClim extraction requires rasterio."
+            "rasterio is not installed. WorldClim extraction requires rasterio."
         )
 
     lons = result_df[lon_col].values

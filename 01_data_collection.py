@@ -2,7 +2,6 @@
 Step 1: Data Collection
 ========================
 Downloads species occurrence data from GBIF and bioclimatic data from WorldClim.
-This script is real-data only and does not generate synthetic occurrences or bioclim values.
 
 Output:
 - data/background_grid.csv
@@ -26,7 +25,7 @@ from config import (
 
 def collect_real_gbif(sp_key, sp_info, bbox, worldclim_dir):
     """
-    Download and prepare real GBIF + WorldClim data for one species.
+    Download and prepare the GBIF and WorldClim data of one species.
     """
     from utils.gbif_utils import download_gbif_occurrences, clean_occurrences
     from utils.raster_utils import extract_bioclim_values
@@ -77,7 +76,7 @@ def main():
     print("=" * 70)
     print("STEP 1: DATA COLLECTION")
     print("CIU for Species Distribution Models - Extended Pipeline")
-    print(f"Species: {len(SPECIES)} | Mode: Real GBIF + Real WorldClim")
+    print(f"Species: {len(SPECIES)} | Data: GBIF occurrences + WorldClim 2.1")
     print("=" * 70)
 
     # Background grid (same for all species)
@@ -98,7 +97,7 @@ def main():
             clean_df = collect_real_gbif(sp_key, sp_info, STUDY_AREA, worldclim_dir=worldclim_dir)
         except Exception as e:
             failures.append((sp_key, str(e)))
-            print(f"  FAIL Real data collection failed for {sp_info['gbif_name']}: {e}")
+            print(f"  FAIL Data collection failed for {sp_info['gbif_name']}: {e}")
             continue
 
         clean_path = os.path.join(DATA_DIR, f"{sp_key}_clean_occurrences.csv")
@@ -106,13 +105,12 @@ def main():
         print(f"  Clean occurrences saved: {clean_path} ({len(clean_df)} records)")
 
     if failures:
-        print("\nThe following species failed real data collection:")
+        print("\nData collection failed for the following species:")
         for sp_key, error in failures:
             print(f"- {sp_key}: {error}")
         if DATA_COLLECTION["fail_on_species_error"]:
             raise RuntimeError(
-                "Real-data-only pipeline failed for one or more species. "
-                "No synthetic fallback was used."
+                "Data collection failed for one or more species."
             )
         print("\nContinuing with successfully collected species only.")
 

@@ -80,10 +80,8 @@ def apply_shap(model, X, feature_names, n_explain=200, n_background=100):
 
     Global importance = mean(|SHAP values|)
 
-    LIMITATION vs CIU:
-    SHAP cannot distinguish between "feature is important and at good value"
-    vs "feature is important and at bad value" in a single metric.
-    CIU's CI+CU decomposition provides this separation.
+    A single SHAP value does not show whether an important feature is at a
+    favourable or an unfavourable value; the CI and CU of CIU separate the two.
     """
     import shap
 
@@ -123,12 +121,12 @@ def apply_shap(model, X, feature_names, n_explain=200, n_background=100):
 
     elapsed = time.time() - start_time
 
-    # Robust handling of different shap_values shapes across SHAP versions
+    # Bring the SHAP values to shape (n_explain, n_features)
     sv = shap_values
     sv_arr = np.asarray(sv)
     n_features = len(feature_names)
 
-    # Report the array layout returned by the installed SHAP version
+    # Layout of the array returned by shap
     print(f"      SHAP values type={type(sv)} shape={getattr(sv_arr, 'shape', None)}")
 
     # If shap returned a list (multi-output), try to select class 1
@@ -138,7 +136,7 @@ def apply_shap(model, X, feature_names, n_explain=200, n_background=100):
             sv_arr = np.asarray(sv)
             print(f"      SHAP: selected class-1 shap_values, new shape={sv_arr.shape}")
         except Exception:
-            # fallback: take mean across list elements
+            # otherwise: mean over the list elements
             sv_arr = np.mean(np.abs(np.asarray(sv)), axis=0)
 
     # If 3D, try to detect which axis corresponds to features and which to outputs
@@ -213,9 +211,6 @@ def apply_lime(model, X, feature_names, n_explain=200, n_samples=5000):
 
     LIME creates a local linear model around each instance.
     Feature importance = |coefficient| of the local linear model.
-
-    LIMITATION: LIME explanations can be unstable (different runs
-    may give different results for the same instance).
     """
     import lime
     import lime.lime_tabular
@@ -282,7 +277,7 @@ def apply_lime(model, X, feature_names, n_explain=200, n_samples=5000):
 # ============================================================
 def apply_ale(model, X, feature_names, n_bins=20):
     """
-    Apply ALE (Accumulated Local Effects) plots.
+    Apply ALE (Accumulated Local Effects).
 
     ALE shows the average effect of a feature on the prediction,
     accounting for correlations between features (unlike PDP).
@@ -506,7 +501,7 @@ def main():
             all_surrogate_rows.append(surrogate_row)
 
             # ---- Save global importance comparison ----
-            # Defensive: ensure each "global_importance" is a 1D array/list
+            # Each "global_importance" as a 1-D array aligned with the feature names
             def _to_1d_array(val, names, var_name):
                 """Return a 1D numpy array aligned with `names`.
 

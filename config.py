@@ -113,7 +113,7 @@ PSEUDO_ABSENCE = {
     "method": "distance_constrained",  # Options: "random", "distance_constrained", "target_group"
     "n_pseudo_absences_ratio": 1.0,    # Ratio of pseudo-absences to presences (1:1)
     "min_distance_km": 10,              # Minimum distance from presence points
-    "max_distance_km": 200,             # Maximum distance (stay within plausible range)
+    "max_distance_km": 200,             # Maximum distance from presence points
     "random_seed": 42,
 }
 
@@ -186,7 +186,7 @@ MODELS = {
     },
     "GAM": {
         # pygam LogisticGAM parameters (wrapped via utils/gam_wrapper.py)
-        # Higher lam = stronger regularisation = more stable with many features
+        # Larger lam = stronger regularisation (smoother terms)
         "n_splines": 10,
         "lam": 10.0,
     },
@@ -240,7 +240,7 @@ XAI = {
         "n_explain": 50,
     },
     "ale": {
-        "n_bins": 20,                 # Number of bins for ALE plots
+        "n_bins": 20,                 # Number of quantile bins for ALE
     },
 }
 

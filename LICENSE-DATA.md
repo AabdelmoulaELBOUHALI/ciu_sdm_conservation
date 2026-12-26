@@ -26,7 +26,9 @@ the authors and cite the article and this repository.
 The occurrence records in `data/` (`*_raw_occurrences.csv`,
 `*_clean_occurrences.csv`) and the modelling datasets built from them
 (`*_dataset.npz`, `*_spatial_folds.npz`) contain records obtained from GBIF.org
-(occurrence search, accessed 23 April 2026). Each record remains under the
+(occurrence search, accessed 23 April 2026). The same holds for the record
+identifiers and months in `season/` (`analysed_records_gbif_ids.csv`,
+`months.json`, retrieved from GBIF on 25 December 2026). Each record remains under the
 licence chosen by its original publisher (CC0 1.0, CC BY 4.0 or CC BY-NC 4.0).
 These records are not relicensed by the authors. When reusing them, cite
 GBIF.org and respect the licence of each record; records under CC BY-NC 4.0 may

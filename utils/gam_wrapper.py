@@ -44,7 +44,7 @@ class GAMClassifierWrapper:
         """Fit LogisticGAM to training data.
 
         If optimisation diverges at the specified lam, automatically retries
-        with progressively stronger regularisation (lam * 10, lam * 100).
+        with progressively stronger regularisation (lam * 10, lam * 100, lam * 1000).
         """
         try:
             from pygam import LogisticGAM, s
