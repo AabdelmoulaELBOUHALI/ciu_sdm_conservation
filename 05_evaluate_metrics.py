@@ -270,8 +270,9 @@ def main():
         print(f"\nOK CIU ecological analysis saved: {ecology_path}")
 
         # ---- 5.4 Threshold-sensitivity of the role classification ----
-        # The (CI >= 0.3, CU >= 0.5) cut-offs are conventional (Framling 1996;
-        # Knapic et al. 2021), not data-driven. To document how much the role
+        # The (CI >= 0.3, CU >= 0.5) cut-offs are not data-driven: CU = 0.5 is the
+        # midpoint of the utility scale (Framling 2022), and CI = 0.3 was fixed
+        # before the analysis. To document how much the role
         # proportions depend on that choice, the same classification rule is
         # re-applied to the same (mean_CI, mean_CU) values over a small threshold grid.
         # This is a post-hoc re-labelling: no model is retrained and no CIU value
